@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEEYA Clinic 糸リフト 詳細ページ モックアップ</title>
+<style>  :root{--ink:#3a3631;--ink-soft:#6f685f;--gold:#a6936a;--gold-deep:#8a7549;--line:#e7e0d3;--bg:#fff;--bg-soft:#faf7f1;--bg-card:#fbf9f4;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;color:var(--ink);background:var(--bg);line-height:1.9;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+  .sans{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;}
+  .crumb{font-family:"Hiragino Kaku Gothic ProN",sans-serif;font-size:11.5px;color:var(--ink-soft);padding:18px 0;border-bottom:1px solid var(--line);}
+  .crumb a{color:var(--ink-soft);text-decoration:none;}.crumb a:hover{color:var(--gold-deep);}
+  .hero{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch;border-bottom:1px solid var(--line);}
+  .hero .ph{background:#e9e1d3 center/cover;min-height:320px;display:flex;align-items:center;justify-content:center;color:#b6a988;font-size:13px;letter-spacing:.1em;}
+  .hero .tx{padding:48px 44px;display:flex;flex-direction:column;justify-content:center;}
+  .hero .cat-en{font-family:Georgia,serif;font-style:italic;color:var(--gold);font-size:13px;letter-spacing:.1em;margin-bottom:10px;}
+  .hero h1{font-size:30px;letter-spacing:.06em;font-weight:500;line-height:1.5;margin-bottom:14px;}
+  .hero .sub{font-size:13.5px;color:var(--ink-soft);margin-bottom:24px;}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:10px;}
+  .hero .meta .chip{font-family:"Hiragino Kaku Gothic ProN",sans-serif;font-size:11.5px;letter-spacing:.04em;background:var(--bg-soft);border:1px solid var(--line);border-radius:20px;padding:5px 14px;color:var(--gold-deep);}
+  .sec{padding:52px 0 0;}
+  .sec-ttl{display:flex;align-items:baseline;gap:12px;margin-bottom:22px;}
+  .sec-ttl .en{font-family:Georgia,serif;font-style:italic;color:var(--gold);font-size:13px;letter-spacing:.08em;}
+  .sec-ttl h2{font-size:21px;letter-spacing:.1em;font-weight:500;}
+  .sec p{font-size:14.5px;color:#4a453e;}.sec p + p{margin-top:14px;}
+  .for-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px;}
+  .for-item{display:flex;gap:10px;align-items:flex-start;background:var(--bg-card);border:1px solid var(--line);border-radius:5px;padding:16px 18px;}
+  .for-item .ck{color:var(--gold);font-size:16px;flex-shrink:0;margin-top:2px;}
+  .for-item .t{font-size:13.5px;}
+  .price-box{background:var(--bg-soft);border:1px solid var(--line);border-radius:8px;padding:26px 30px;margin-top:6px;}
+  .price-row{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px dashed var(--line);}
+  .price-row:last-child{border-bottom:none;}
+  .price-row .nm{font-size:14.5px;}
+  .price-row .nm .ss{display:block;font-size:11.5px;color:var(--ink-soft);font-family:"Hiragino Kaku Gothic ProN",sans-serif;}
+  .price-row .py{font-family:"Hiragino Kaku Gothic ProN",sans-serif;white-space:nowrap;}
+  .price-row .py b{font-size:20px;color:var(--gold-deep);}
+  .price-row .py .tax{font-size:10.5px;color:var(--ink-soft);margin-left:3px;}
+  .case-banner{display:flex;align-items:center;gap:18px;background:#fff;border:1px solid var(--gold);border-radius:8px;padding:20px 24px;margin-top:8px;text-decoration:none;color:var(--ink);transition:.2s;}
+  .case-banner:hover{box-shadow:0 8px 22px rgba(138,117,73,.12);}
+  .case-banner .thumb{display:flex;gap:6px;flex-shrink:0;}
+  .case-banner .thumb span{width:54px;height:54px;border-radius:4px;background:#e7ddcc;display:flex;align-items:center;justify-content:center;font-size:9px;color:#b6a988;font-family:"Hiragino Kaku Gothic ProN",sans-serif;}
+  .case-banner .tx b{font-size:15px;display:block;margin-bottom:3px;}
+  .case-banner .tx .ss{font-size:12px;color:var(--ink-soft);font-family:"Hiragino Kaku Gothic ProN",sans-serif;}
+  .case-banner .arrow{margin-left:auto;color:var(--gold-deep);font-size:20px;}
+  .flow{counter-reset:step;margin-top:6px;}
+  .flow-item{display:flex;gap:18px;padding:16px 0;border-bottom:1px solid var(--line);}
+  .flow-item:last-child{border-bottom:none;}
+  .flow-item .num{counter-increment:step;flex-shrink:0;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-style:italic;font-size:17px;}
+  .flow-item .num::before{content:counter(step);}
+  .flow-item .ft b{font-size:14.5px;display:block;margin-bottom:2px;}
+  .flow-item .ft span{font-size:13px;color:var(--ink-soft);font-family:"Hiragino Kaku Gothic ProN",sans-serif;}
+  .risk{background:#fbf6f0;border:1px solid #e8d9c5;border-radius:8px;padding:22px 26px;margin-top:6px;}
+  .risk b{font-family:"Hiragino Kaku Gothic ProN",sans-serif;font-size:13px;color:var(--gold-deep);letter-spacing:.05em;display:block;margin-bottom:10px;}
+  .risk ul{list-style:none;}
+  .risk li{font-family:"Hiragino Kaku Gothic ProN",sans-serif;font-size:12.5px;color:#5a534a;padding:4px 0 4px 18px;position:relative;}
+  .risk li::before{content:"・";position:absolute;left:2px;color:var(--gold);}
+  .faq-item{border-bottom:1px solid var(--line);padding:18px 0;}
+  .faq-item .q{font-size:14.5px;font-weight:500;margin-bottom:6px;display:flex;gap:8px;}
+  .faq-item .q .mk{color:var(--gold);font-family:Georgia,serif;font-style:italic;}
+  .faq-item .a{font-size:13.5px;color:var(--ink-soft);padding-left:22px;}
+  .cta{margin:56px 0 0;background:linear-gradient(135deg,#8a7549,#a6936a);text-align:center;padding:46px 24px;color:#fff;border-radius:8px;}
+  .cta .c{font-size:20px;letter-spacing:.08em;margin-bottom:8px;}
+  .cta .s{font-size:13px;opacity:.92;margin-bottom:22px;}
+  .cta .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .cta a{display:inline-block;padding:13px 36px;border-radius:40px;text-decoration:none;font-size:14px;letter-spacing:.1em;}
+  .cta .web{background:#fff;color:var(--gold-deep);}.cta .tel{border:1px solid #fff;color:#fff;}
+  .tagline{text-align:center;padding:22px 24px 0;}
+  .tagline .badge{display:inline-block;background:var(--bg-soft);border:1px dashed var(--gold);color:var(--gold-deep);font-family:"Hiragino Kaku Gothic ProN",sans-serif;font-size:12px;letter-spacing:.1em;padding:8px 20px;border-radius:30px;}
+  .note{font-size:11.5px;color:var(--ink-soft);padding:24px 0 70px;text-align:center;}
+  @media(max-width:760px){.hero{grid-template-columns:1fr;}.hero .tx{padding:32px 24px;}.hero h1{font-size:24px;}.for-list{grid-template-columns:1fr;}}</style></head><body>
+  <div class="tagline"><span class="badge sans">施術詳細ページ モックアップ ／ 糸リフト（ヒアルロン酸ページと同じ型）</span></div>
+  <div class="wrap"><div class="crumb sans"><a href="treatment.html">治療一覧</a> ＞ <a href="menu.html">料金案内</a> ＞ <span>糸リフト</span></div></div>
+  <div class="wrap"><div class="hero">
+    <div class="ph">施術イメージ写真</div>
+    <div class="tx"><div class="cat-en sans">Thread lift</div><h1>糸リフト</h1><div class="sub">特殊な糸でたるんだ組織を引き上げ、フェイスラインを自然に。引き上げと引き締めの両面からアプローチします。</div>
+    <div class="meta"><span class="chip sans">40本 ¥110,000〜</span><span class="chip sans">切らないリフトアップ</span><span class="chip sans">本数で調整</span></div></div>
+  </div></div>
+  <div class="wrap">
+    <div class="sec"><div class="sec-ttl"><span class="en sans">About</span><h2>糸リフトとは</h2></div><p>糸リフトは、特殊な糸を皮膚の下に挿入し、たるんだ組織を物理的に引き上げる施術です。メスを使わずにフェイスラインのもたつきにアプローチできるのが特長です。</p><p>院長がお伝えしたいのは、たるみには「引き上げる力」と「引き締める力」の両方が必要だということ。糸リフトで引き上げ、必要に応じてボルニューマ（高周波）で引き締めると、より自然で長持ちする仕上がりになります。当院ではお顔の状態を見て、糸の本数や種類、組み合わせをご提案します。本数が多ければよいというものではなく、バランスが大切です。</p></div>
+    <div class="sec"><div class="sec-ttl"><span class="en sans">For you</span><h2>こんな方におすすめ</h2></div><div class="for-list"><div class="for-item"><span class="ck">✓</span><span class="t sans">フェイスラインのもたつきが気になる</span></div><div class="for-item"><span class="ck">✓</span><span class="t sans">メスを使わずにたるみを改善したい</span></div><div class="for-item"><span class="ck">✓</span><span class="t sans">頬や口元のたるみを引き上げたい</span></div><div class="for-item"><span class="ck">✓</span><span class="t sans">引き上げと引き締めを両方ケアしたい</span></div></div></div>
+    <div class="sec"><div class="sec-ttl"><span class="en sans">Price</span><h2>料金</h2></div><div class="price-box"><div class="price-row"><span class="nm">ショッピングリフト 40本</span><span class="py"><b>¥110,000</b><span class="tax">税込</span></span></div><div class="price-row"><span class="nm">ライトリフト</span><span class="py"><b>¥275,000</b><span class="tax">税込</span></span></div><div class="price-row"><span class="nm">ベーシックリフト</span><span class="py"><b>¥385,000</b><span class="tax">税込</span></span></div><div class="price-row"><span class="nm">プレミアムリフト</span><span class="py"><b>¥550,000</b><span class="tax">税込</span></span></div></div></div>
+    <div class="sec"><div class="sec-ttl"><span class="en sans">Case</span><h2>症例写真</h2></div>
+      <a class="case-banner" href="/operated/"><span class="thumb"><span>Before</span><span>After</span></span>
+      <span class="tx"><b>糸リフト・小顔の症例を見る</b><span class="ss sans">フェイスラインの変化を実例でご紹介（費用・リスクの記載あり）</span></span><span class="arrow">→</span></a></div>
+    <div class="sec"><div class="sec-ttl"><span class="en sans">Flow</span><h2>施術の流れ</h2></div><div class="flow"><div class="flow-item"><div class="num"></div><div class="ft"><b>カウンセリング</b><span class="sans">たるみの程度を拝見し、糸の本数・種類、組み合わせをご提案します。</span></div></div><div class="flow-item"><div class="num"></div><div class="ft"><b>デザイン</b><span class="sans">引き上げる方向とポイントを決めます。</span></div></div><div class="flow-item"><div class="num"></div><div class="ft"><b>施術</b><span class="sans">局所麻酔のうえ、糸を挿入。挿入後に引き上げを確認します。</span></div></div><div class="flow-item"><div class="num"></div><div class="ft"><b>アフターフォロー</b><span class="sans">腫れや引きつれの経過を確認し、必要に応じてケアします。</span></div></div></div></div>
+    <div class="sec"><div class="sec-ttl"><span class="en sans">Risk</span><h2>リスク・副作用・注意点</h2></div>
+      <div class="risk"><b class="sans">施術に伴う主なリスク・副作用</b><ul><li>挿入部位の腫れ・内出血・引きつれ感（数日〜2週間程度でおさまることが多い）</li><li>稀に、糸の露出やひきつれが生じる可能性があります</li><li>効果の持続には個人差があり、永久ではありません</li><li>お顔の状態によっては、他の治療との組み合わせをご提案する場合があります</li></ul></div></div>
+    <div class="sec"><div class="sec-ttl"><span class="en sans">FAQ</span><h2>よくあるご質問</h2></div><div class="faq-item"><div class="q"><span class="mk">Q.</span>糸は何本くらい必要ですか？</div><div class="a sans">たるみの程度やご希望によって変わります。本数が多ければよいわけではなく、お顔のバランスを見てご提案します。</div></div><div class="faq-item"><div class="q"><span class="mk">Q.</span>ボルニューマとどう違いますか？</div><div class="a sans">糸リフトは「引き上げる」治療、ボルニューマは熱で「引き締める」治療です。両方を組み合わせると、より自然で持続的な仕上がりを目指せます。</div></div><div class="faq-item"><div class="q"><span class="mk">Q.</span>ダウンタイムはどのくらいですか？</div><div class="a sans">個人差がありますが、腫れや内出血は数日〜2週間程度でおさまることが多いです。引きつれ感も徐々に自然になります。</div></div></div>
+    <div class="cta"><div class="c">まずは、お顔を見せてください</div>
+      <div class="s sans">女性医師が、あなたに合う方法を一緒に考えます。カウンセリングのみのご来院も歓迎です。</div>
+      <div class="btns"><a class="web sans" href="#">Web予約はこちら</a><a class="tel sans" href="#">052-228-8951</a></div></div>
+    <div class="note sans">※表示価格はすべて税込です。施術の効果には個人差があります。詳細・適応は医師の診察のうえでご案内します。<br>
+      ※これは構成提案用のモックアップです。写真・文言・価格・リスク表記は、実際の内容・最新の薬機法基準に合わせて差し替えてご利用ください。</div>
+  </div></body></html>

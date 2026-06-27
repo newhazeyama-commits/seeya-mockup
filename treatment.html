@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEEYA Clinic 治療ページ モックアップ</title>
+<style>
+  :root{
+    --ink:#3a3631;
+    --ink-soft:#6f685f;
+    --gold:#a6936a;
+    --gold-deep:#8a7549;
+    --line:#e4ddd0;
+    --bg:#ffffff;
+    --bg-soft:#faf7f1;
+    --bg-card:#fbf9f4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+  .sans{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;}
+
+  /* ===== ヘッダー帯 ===== */
+  .pagehead{
+    background:linear-gradient(180deg,#f7f3ec 0%,#fbf9f4 100%);
+    text-align:center;padding:64px 24px 56px;border-bottom:1px solid var(--line);
+  }
+  .pagehead .en{
+    font-family:"Allura",cursive;font-size:0;letter-spacing:.04em;
+  }
+  .pagehead h1{
+    font-size:42px;font-weight:500;letter-spacing:.18em;color:var(--gold-deep);
+    font-style:italic;font-family:Georgia,serif;margin-bottom:6px;
+  }
+  .pagehead .ja{font-size:15px;letter-spacing:.4em;color:var(--ink-soft);}
+
+  /* ===== リード文 ===== */
+  .lead{text-align:center;padding:54px 24px 10px;}
+  .lead .catch{
+    font-size:24px;letter-spacing:.1em;margin-bottom:22px;color:var(--ink);font-weight:500;
+  }
+  .lead p{font-size:14.5px;color:var(--ink-soft);max-width:680px;margin:0 auto;}
+
+  /* ===== お悩みナビ（新規・目玉）===== */
+  .navi{padding:50px 24px 10px;}
+  .navi-ttl{text-align:center;margin-bottom:30px;}
+  .navi-ttl .small{
+    font-family:Georgia,serif;font-style:italic;color:var(--gold);font-size:15px;letter-spacing:.1em;display:block;margin-bottom:6px;
+  }
+  .navi-ttl .big{font-size:20px;letter-spacing:.14em;}
+  .navi-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:880px;margin:0 auto;
+  }
+  .navi-card{
+    background:var(--bg-soft);border:1px solid var(--line);border-radius:3px;
+    padding:22px 14px;text-align:center;cursor:pointer;transition:.25s;
+    text-decoration:none;color:var(--ink);
+  }
+  .navi-card:hover{background:#fff;border-color:var(--gold);transform:translateY(-3px);box-shadow:0 8px 20px rgba(138,117,73,.10);}
+  .navi-card .ic{font-size:26px;display:block;margin-bottom:10px;}
+  .navi-card .nm{font-size:13.5px;letter-spacing:.06em;}
+
+  /* ===== カテゴリ見出し ===== */
+  .cat{padding:56px 24px 0;}
+  .cat-head{
+    display:flex;align-items:baseline;gap:16px;border-bottom:2px solid var(--gold);
+    padding-bottom:12px;margin-bottom:6px;
+  }
+  .cat-head .no{
+    font-family:Georgia,serif;font-style:italic;font-size:30px;color:var(--gold);line-height:1;
+  }
+  .cat-head .tx h2{font-size:21px;letter-spacing:.12em;font-weight:500;}
+  .cat-head .tx .en{font-family:Georgia,serif;font-style:italic;font-size:12px;color:var(--gold);letter-spacing:.1em;}
+
+  /* ===== 施術カード ===== */
+  .treat{
+    display:grid;grid-template-columns:200px 1fr;gap:0;
+    border:1px solid var(--line);border-radius:4px;overflow:hidden;
+    margin-top:26px;background:#fff;transition:.25s;
+  }
+  .treat:hover{box-shadow:0 10px 30px rgba(138,117,73,.10);}
+  .treat .ph{
+    background:#ece6db center/cover;min-height:170px;
+    display:flex;align-items:center;justify-content:center;color:#b6a988;font-size:12px;letter-spacing:.1em;
+  }
+  .treat .bd{padding:24px 28px;display:flex;flex-direction:column;}
+  .treat .nm{font-size:18px;letter-spacing:.06em;margin-bottom:4px;}
+  .treat .tag{
+    display:inline-block;font-size:11px;letter-spacing:.08em;color:var(--gold-deep);
+    border:1px solid var(--gold);border-radius:20px;padding:2px 12px;margin-bottom:12px;width:fit-content;
+  }
+  .treat .desc{font-size:13.5px;color:var(--ink-soft);margin-bottom:16px;flex:1;}
+  .treat .foot{
+    display:flex;align-items:center;justify-content:space-between;
+    border-top:1px dashed var(--line);padding-top:13px;
+  }
+  .treat .price{font-size:13px;color:var(--ink);}
+  .treat .price b{font-size:19px;color:var(--gold-deep);letter-spacing:.02em;}
+  .treat .price .from{font-size:11px;color:var(--ink-soft);}
+  .treat .more{
+    font-size:12px;letter-spacing:.08em;color:var(--gold-deep);text-decoration:none;
+    border-bottom:1px solid var(--gold);padding-bottom:2px;white-space:nowrap;
+  }
+
+  /* ===== CTA帯 ===== */
+  .cta{
+    margin:64px 0 0;background:linear-gradient(135deg,#8a7549,#a6936a);
+    text-align:center;padding:46px 24px;color:#fff;border-radius:6px;
+  }
+  .cta .c{font-size:20px;letter-spacing:.1em;margin-bottom:8px;}
+  .cta .s{font-size:13px;opacity:.9;margin-bottom:22px;}
+  .cta .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .cta a{
+    display:inline-block;padding:13px 38px;border-radius:40px;text-decoration:none;
+    font-size:14px;letter-spacing:.1em;transition:.2s;
+  }
+  .cta .web{background:#fff;color:var(--gold-deep);}
+  .cta .web:hover{transform:translateY(-2px);}
+  .cta .tel{border:1px solid #fff;color:#fff;}
+  .cta .tel:hover{background:rgba(255,255,255,.12);}
+
+  .note{text-align:center;font-size:11.5px;color:var(--ink-soft);padding:22px 24px 70px;}
+
+  .tagline{text-align:center;padding:30px 24px 0;}
+  .tagline .badge{display:inline-block;background:var(--bg-soft);border:1px dashed var(--gold);color:var(--gold-deep);font-family:"Hiragino Kaku Gothic ProN",sans-serif;font-size:12px;letter-spacing:.1em;padding:8px 20px;border-radius:30px;}
+
+  @media(max-width:780px){
+    .navi-grid{grid-template-columns:repeat(2,1fr);}
+    .treat{grid-template-columns:1fr;}
+    .treat .ph{min-height:150px;}
+    .pagehead h1{font-size:34px;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="pagehead">
+    <h1>Treatment</h1>
+    <div class="ja">治　療</div>
+  </div>
+
+  <div class="tagline">
+    <span class="badge sans">改善モックアップ ／ 各施術の詳細ページにリンク済み（先方確認用）</span>
+  </div>
+
+  <div class="lead">
+    <div class="catch">美容医療をもっと自然に、もっと自分らしく。</div>
+    <p>SEEYA Clinic では、幅広い施術メニューをご用意しています。「入れすぎない、盛りすぎない」を大切に、女性医師がお顔全体のバランスを見て、あなたに本当に必要な施術だけをご提案します。</p>
+  </div>
+
+  <!-- お悩みナビ（新規追加の目玉）-->
+  <div class="navi">
+    <div class="navi-ttl">
+      <span class="small sans">Find your care</span>
+      <span class="big">お悩みから、施術を探す</span>
+    </div>
+    <div class="navi-grid">
+      <a class="navi-card sans" href="#aging"><span class="ic">〰</span><span class="nm">シワ・たるみ</span></a>
+      <a class="navi-card sans" href="#skin"><span class="ic">✦</span><span class="nm">シミ・くすみ</span></a>
+      <a class="navi-card sans" href="#hyaluron"><span class="ic">◗</span><span class="nm">ボリューム不足</span></a>
+      <a class="navi-card sans" href="#beauty"><span class="ic">❍</span><span class="nm">肌質・毛穴</span></a>
+      <a class="navi-card sans" href="#regen"><span class="ic">✿</span><span class="nm">エイジングケア</span></a>
+      <a class="navi-card sans" href="#hair"><span class="ic">⩓</span><span class="nm">髪・薄毛</span></a>
+      <a class="navi-card sans" href="#drip"><span class="ic">♢</span><span class="nm">美容点滴</span></a>
+      <a class="navi-card sans" href="#face"><span class="ic">◇</span><span class="nm">小顔</span></a>
+    </div>
+  </div>
+
+  <!-- カテゴリ1：リフトアップ -->
+  <div class="cat" id="aging">
+    <div class="cat-head">
+      <span class="no">01</span>
+      <div class="tx"><h2>フェイスラインを引き締める</h2><span class="en sans">Lift up</span></div>
+    </div>
+
+    <div class="treat">
+      <div class="ph">糸リフト</div>
+      <div class="bd">
+        <div class="nm">糸リフト（ショッピングリフト）</div>
+        <span class="tag sans">たるみ・引き上げ</span>
+        <div class="desc">特殊な糸を皮膚に挿入し、たるんだ組織を物理的に引き上げます。本数でお顔に合わせて調整。ダウンタイムを抑えながら、自然な引き締めを目指します。</div>
+        <div class="foot">
+          <div class="price">40本 <b>¥110,000</b><span class="from">〜（税込）</span></div>
+          <a class="more sans" href="detail_thread.html">詳しく見る →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="treat">
+      <div class="ph">ボルニューマ</div>
+      <div class="bd">
+        <div class="nm">ボルニューマ（高周波／RF）</div>
+        <span class="tag sans">引き締め・ハリ</span>
+        <div class="desc">高周波の熱で肌の深部にアプローチし、内側から引き締めとハリを引き出します。切らずにフェイスラインのもたつきが気になる方へ。</div>
+        <div class="foot">
+          <div class="price">200ショット <b>¥110,000</b><span class="from">（税込）</span></div>
+          <a class="more sans" href="detail_thread.html">詳しく見る →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- カテゴリ2：ヒアルロン酸 -->
+  <div class="cat" id="hyaluron">
+    <div class="cat-head">
+      <span class="no">02</span>
+      <div class="tx"><h2>自然な若返りとハリ、潤いを</h2><span class="en sans">Hyaluronic acid</span></div>
+    </div>
+
+    <div class="treat">
+      <div class="ph">ヒアルロン酸</div>
+      <div class="bd">
+        <div class="nm">ヒアルロン酸注射</div>
+        <span class="tag sans">ボリューム・ほうれい線</span>
+        <div class="desc">加齢で痩せた骨格や組織のボリュームを補います。当院は「入れすぎない」TFTの考え方で、お顔全体のバランスを見て自然に。ほうれい線・涙袋・唇など部位に合わせて。</div>
+        <div class="foot">
+          <div class="price">1ccあたり <b>¥88,000</b><span class="from">（税込）</span></div>
+          <a class="more sans" href="detail_hyaluron.html">詳しく見る →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="treat">
+      <div class="ph">ベビーコラーゲン</div>
+      <div class="bd">
+        <div class="nm">ベビーコラーゲン注射</div>
+        <span class="tag sans">目元・小じわ</span>
+        <div class="desc">目の下のクマや、繊細な小じわに。やわらかい仕上がりで、デリケートな部位にもなじみやすい注入剤です。</div>
+        <div class="foot">
+          <div class="price"><b>¥77,000</b><span class="from">（税込）</span></div>
+          <a class="more sans" href="detail_hyaluron.html">詳しく見る →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- カテゴリ3：美肌ケア -->
+  <div class="cat" id="beauty">
+    <div class="cat-head">
+      <span class="no">03</span>
+      <div class="tx"><h2>内側から輝く肌を目指す美肌ケア</h2><span class="en sans">Skin care</span></div>
+    </div>
+
+    <div class="treat">
+      <div class="ph">フォトフェイシャル</div>
+      <div class="bd">
+        <div class="nm">フォトフェイシャル（Stellar M22）</div>
+        <span class="tag sans">シミ・くすみ・赤み</span>
+        <div class="desc">複数の波長の光で、シミ・くすみ・赤みなど幅広い悩みに同時にアプローチ。ダウンタイムが少なく、初めての美容医療にもおすすめです。</div>
+        <div class="foot">
+          <div class="price">顔1回 <b>¥33,000</b><span class="from">（税込）</span></div>
+          <a class="more sans" href="detail_photo.html">詳しく見る →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="treat">
+      <div class="ph">シミ取りレーザー</div>
+      <div class="bd">
+        <div class="nm">シミ取りレーザー</div>
+        <span class="tag sans">ピンポイントのシミ</span>
+        <div class="desc">境界のはっきりしたシミを、ピンポイントで狙って治療。シミのタイプを見極め、肝斑には別のアプローチをご提案します。</div>
+        <div class="foot">
+          <div class="price">1mm <b>¥5,500</b><span class="from">〜（税込）</span></div>
+          <a class="more sans" href="detail_shimi.html">詳しく見る →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="treat">
+      <div class="ph">メソナJ</div>
+      <div class="bd">
+        <div class="nm">ニキビ・赤ら顔治療（メソナJ）</div>
+        <span class="tag sans">ニキビ・赤ら顔</span>
+        <div class="desc">針を使わず美容成分を肌に届け、繰り返すニキビや赤みにアプローチ。肌質に合わせてご提案します。</div>
+        <div class="foot">
+          <div class="price">1回 <b>¥18,800</b><span class="from">（税込）</span></div>
+          <a class="more sans" href="detail_peeling.html">詳しく見る →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- カテゴリ4：再生医療 -->
+  <div class="cat" id="regen">
+    <div class="cat-head">
+      <span class="no">04</span>
+      <div class="tx"><h2>再生医療で目指す肌や髪の健康</h2><span class="en sans">Regenerative</span></div>
+    </div>
+
+    <div class="treat">
+      <div class="ph">エクソソーム</div>
+      <div class="bd">
+        <div class="nm">エクソソーム点滴・肌育注射</div>
+        <span class="tag sans">肌質改善・土台づくり</span>
+        <div class="desc">肌そのものを育てる「土台づくり」の発想。形を変えるのではなく、肌質の改善を目指します。畑に肥料をまくように、内側から元気に。</div>
+        <div class="foot">
+          <div class="price">1回 <b>¥77,000</b><span class="from">〜（税込）</span></div>
+          <a class="more sans" href="detail_exosome.html">詳しく見る →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="wrap">
+    <div class="cta">
+      <div class="c">どの施術が合うか、迷ったら</div>
+      <div class="s sans">女性医師が、お顔を見てご提案します。カウンセリングのみのご来院も歓迎です。</div>
+      <div class="btns">
+        <a class="web sans" href="#">Web予約はこちら</a>
+        <a class="tel sans" href="menu.html">料金一覧を見る</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="note sans">
+    ※表示価格は税込です。施術の効果には個人差があります。詳細・適応は医師の診察のうえでご案内します。<br>
+    ※これは構成提案用のモックアップです。写真・文言・価格は実際の内容に差し替えてご利用ください。
+  </div>
+
+</body>
+</html>

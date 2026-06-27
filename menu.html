@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEEYA Clinic 料金案内 モックアップ</title>
+<style>
+  :root{
+    --ink:#3a3631;--ink-soft:#6f685f;--gold:#a6936a;--gold-deep:#8a7549;
+    --line:#e7e0d3;--bg:#ffffff;--bg-soft:#faf7f1;--bg-row:#fcfaf5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;color:var(--ink);background:var(--bg);line-height:1.8;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px;}
+  .sans{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;}
+  .pagehead{background:linear-gradient(180deg,#f7f3ec,#fbf9f4);text-align:center;padding:60px 24px 50px;border-bottom:1px solid var(--line);}
+  .pagehead h1{font-size:40px;font-weight:500;letter-spacing:.16em;color:var(--gold-deep);font-style:italic;font-family:Georgia,serif;margin-bottom:6px;}
+  .pagehead .ja{font-size:14px;letter-spacing:.4em;color:var(--ink-soft);}
+  .tagline{text-align:center;padding:26px 24px 0;}
+  .tagline .badge{display:inline-block;background:var(--bg-soft);border:1px dashed var(--gold);color:var(--gold-deep);font-family:"Hiragino Kaku Gothic ProN",sans-serif;font-size:12px;letter-spacing:.1em;padding:8px 20px;border-radius:30px;}
+  .lead{text-align:center;padding:40px 24px 6px;}
+  .lead p{font-size:14px;color:var(--ink-soft);max-width:640px;margin:0 auto;}
+  .tabs{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:34px;}
+  .tabs-in{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 24px;max-width:1000px;margin:0 auto;}
+  .tabs a{font-family:"Hiragino Kaku Gothic ProN",sans-serif;font-size:12.5px;letter-spacing:.06em;text-decoration:none;color:var(--ink-soft);border:1px solid var(--line);border-radius:30px;padding:7px 16px;transition:.2s;}
+  .tabs a:hover{background:var(--gold);color:#fff;border-color:var(--gold);}
+  .cat{padding:50px 0 0;}
+  .cat-head{display:flex;align-items:center;gap:14px;margin-bottom:4px;}
+  .cat-head .no{font-family:Georgia,serif;font-style:italic;font-size:26px;color:var(--gold);line-height:1;}
+  .cat-head h2{font-size:20px;letter-spacing:.12em;font-weight:500;}
+  .cat-head .en{font-family:Georgia,serif;font-style:italic;font-size:11px;color:var(--gold);letter-spacing:.08em;margin-left:auto;}
+  .cat-desc{font-size:12.5px;color:var(--ink-soft);border-left:3px solid var(--gold);padding-left:12px;margin:14px 0 22px;}
+  .grp{font-family:"Hiragino Kaku Gothic ProN",sans-serif;font-size:13px;letter-spacing:.08em;color:var(--gold-deep);background:var(--bg-soft);padding:8px 16px;border-radius:3px;margin:24px 0 4px;font-weight:600;}
+  table{width:100%;border-collapse:collapse;}
+  tr{border-bottom:1px solid var(--line);transition:.15s;}
+  tr:hover{background:var(--bg-row);}
+  td{padding:13px 16px;vertical-align:middle;}
+  td.name{font-size:14.5px;letter-spacing:.02em;}
+  td.name .sub{display:block;font-size:11.5px;color:var(--ink-soft);font-family:"Hiragino Kaku Gothic ProN",sans-serif;margin-top:1px;}
+  td.price{text-align:right;white-space:nowrap;font-family:"Hiragino Kaku Gothic ProN",sans-serif;}
+  td.price .y{font-size:18px;color:var(--gold-deep);font-weight:600;letter-spacing:.01em;}
+  td.price .tax{font-size:10.5px;color:var(--ink-soft);margin-left:3px;}
+  td.price .unit{display:block;font-size:11px;color:var(--ink-soft);margin-bottom:1px;}
+  td.name a.detail-name{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;transition:.15s;}
+  td.name a.detail-name:hover{color:var(--gold-deep);border-bottom-color:var(--gold);}
+  .det-btn{display:inline-block;font-family:"Hiragino Kaku Gothic ProN",sans-serif;font-size:10.5px;letter-spacing:.04em;color:var(--gold-deep);text-decoration:none;border:1px solid var(--line);border-radius:18px;padding:3px 11px;margin-left:8px;transition:.2s;white-space:nowrap;vertical-align:middle;}
+  .det-btn:hover{background:var(--gold);color:#fff;border-color:var(--gold);}
+  .det-btn.soon{color:#b9b1a3;border-style:dashed;cursor:default;}
+  .det-btn.soon:hover{background:transparent;color:#b9b1a3;border-color:var(--line);}
+  .case-link{display:inline-flex;align-items:center;gap:5px;font-family:"Hiragino Kaku Gothic ProN",sans-serif;font-size:11px;letter-spacing:.04em;color:var(--gold-deep);text-decoration:none;border:1px solid var(--gold);border-radius:20px;padding:3px 12px;margin-left:10px;transition:.2s;vertical-align:middle;white-space:nowrap;}
+  .case-link:hover{background:var(--gold);color:#fff;}
+  .case-link .cam{font-size:12px;}
+  .case-banner{display:flex;align-items:center;gap:16px;background:var(--bg-soft);border:1px solid var(--line);border-radius:6px;padding:18px 22px;margin:20px 0 4px;text-decoration:none;color:var(--ink);transition:.2s;}
+  .case-banner:hover{border-color:var(--gold);box-shadow:0 6px 18px rgba(138,117,73,.10);}
+  .case-banner .thumb{display:flex;gap:6px;flex-shrink:0;}
+  .case-banner .thumb span{width:46px;height:46px;border-radius:4px;background:#e7ddcc center/cover;display:flex;align-items:center;justify-content:center;font-size:9px;color:#b6a988;font-family:"Hiragino Kaku Gothic ProN",sans-serif;}
+  .case-banner .tx{flex:1;}
+  .case-banner .tx b{font-size:14px;letter-spacing:.04em;display:block;margin-bottom:2px;}
+  .case-banner .tx .ss{font-size:11.5px;color:var(--ink-soft);font-family:"Hiragino Kaku Gothic ProN",sans-serif;}
+  .case-banner .arrow{color:var(--gold-deep);font-size:18px;flex-shrink:0;}
+  .popular{display:inline-block;font-size:10px;letter-spacing:.06em;color:#fff;background:var(--gold);border-radius:20px;padding:1px 9px;margin-left:8px;font-family:"Hiragino Kaku Gothic ProN",sans-serif;vertical-align:middle;}
+  .cta{margin:60px 0 0;background:linear-gradient(135deg,#8a7549,#a6936a);text-align:center;padding:44px 24px;color:#fff;border-radius:6px;}
+  .cta .c{font-size:19px;letter-spacing:.1em;margin-bottom:8px;}
+  .cta .s{font-size:12.5px;opacity:.9;margin-bottom:20px;}
+  .cta .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .cta a{display:inline-block;padding:12px 34px;border-radius:40px;text-decoration:none;font-size:13.5px;letter-spacing:.1em;}
+  .cta .web{background:#fff;color:var(--gold-deep);}
+  .cta .tel{border:1px solid #fff;color:#fff;}
+  .note{font-size:11.5px;color:var(--ink-soft);padding:24px 24px 70px;text-align:center;}
+  @media(max-width:680px){
+    td{padding:11px 10px;}
+    td.name{font-size:13.5px;}
+    td.price .y{font-size:16px;}
+    .pagehead h1{font-size:32px;}
+  }
+</style>
+</head>
+<body>
+  <div class="pagehead">
+    <h1>Menu</h1>
+    <div class="ja">料金案内</div>
+  </div>
+  <div class="tagline"><span class="badge sans">改善モックアップ ／ 全施術の詳細ページにリンク済み（先方確認用）</span></div>
+  <div class="lead">
+    <p>安心して治療を受けていただけるよう、分かりやすい料金体系でご提示しています。お一人おひとりのお悩みやご希望に合わせて、最適なプランをご提案します。まずはお気軽にご相談ください。</p>
+    <p style="margin-top:14px;font-size:12px;"><span style="display:inline-block;border:1px solid #e7e0d3;border-radius:18px;padding:3px 11px;color:#8a7549;font-family:sans-serif;">詳細を見る →</span> がある施術は、専用ページで詳しくご覧いただけます。すべての主要施術に詳細ページをご用意しています。</p>
+  </div>
+  <div class="tabs">
+    <div class="tabs-in">
+      <a href="treatment.html" style="background:#a6936a;color:#fff;border-color:#a6936a;">← 治療一覧</a>
+      <a href="#c1">診察料</a>
+      <a href="#c2">美肌ケア</a>
+      <a href="#c3">エイジング治療</a>
+      <a href="#c4">リフトアップ・小顔</a>
+      <a href="#c5">痩身</a>
+      <a href="#c6">育毛治療</a>
+      <a href="#c7">健康・美容内科</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="cat" id="c1">
+      <div class="cat-head"><span class="no">01</span><h2>診察料</h2><span class="en">Consultation</span></div>
+      <table>
+        <tr><td class="name">初診料</td><td class="price"><span class="y">&yen;2,750</span><span class="tax">税込</span></td></tr>
+        <tr><td class="name">再診料<span class="sub">オンライン診察も可</span></td><td class="price"><span class="y">&yen;1,100</span><span class="tax">税込</span></td></tr>
+      </table>
+    </div>
+    <div class="cat" id="c2">
+      <div class="cat-head"><span class="no">02</span><h2>美肌ケア</h2><span class="en">Skin care</span></div>
+      <div class="cat-desc">シミ・くすみ・赤み・ニキビなど、肌悩み全般へのアプローチ。初めての方にもおすすめです。</div>
+      <a class="case-banner" href="/operated/">
+        <span class="thumb"><span>Before</span><span>After</span></span>
+        <span class="tx"><b>シミ取り・フォトフェイシャルの症例写真</b><span class="ss">実際の施術前後のお写真をご覧いただけます（費用・リスクの記載あり）</span></span>
+        <span class="arrow">→</span>
+      </a>
+      <div class="grp sans">フォトフェイシャル（Stellar M22）</div>
+      <table>
+        <tr><td class="name"><a class="detail-name" href="detail_photo.html">フォトフェイシャル 顔</a><span class="popular sans">人気</span><a class="det-btn" href="detail_photo.html">詳細を見る →</a></td><td class="price"><span class="unit">1回</span><span class="y">&yen;33,000</span><span class="tax">税込</span></td></tr>
+        <tr><td class="name">顔＋首</td><td class="price"><span class="unit">1回</span><span class="y">&yen;39,000</span><span class="tax">税込</span></td></tr>
+        <tr><td class="name">手の甲</td><td class="price"><span class="unit">1回</span><span class="y">&yen;22,000</span><span class="tax">税込</span></td></tr>
+      </table>
+      <div class="grp sans">シミ取りレーザー</div>
+      <table>
+        <tr><td class="name"><a class="detail-name" href="detail_shimi.html">シミ取りレーザー 1か所 1mm</a><a class="det-btn" href="detail_shimi.html">詳細を見る →</a></td><td class="price"><span class="y">&yen;5,500</span><span class="tax">税込</span></td></tr>
+        <tr><td class="name">イボ取り放題（顔）</td><td class="price"><span class="y">&yen;110,000</span><span class="tax">税込</span></td></tr>
+      </table>
+      <div class="grp sans">ピーリング</div>
+      <table>
+        <tr><td class="name"><a class="detail-name" href="detail_peeling.html">マッサージピール</a><a class="det-btn" href="detail_peeling.html">詳細を見る →</a></td><td class="price"><span class="unit">1回</span><span class="y">&yen;22,000</span><span class="tax">税込</span></td></tr>
+        <tr><td class="name">マヌカピール</td><td class="price"><span class="unit">1回</span><span class="y">&yen;13,200</span><span class="tax">税込</span></td></tr>
+      </table>
+      <div class="grp sans">注射・その他</div>
+      <table>
+        <tr><td class="name">艶ハリブースター注射</td><td class="price"><span class="y">&yen;110,000</span><span class="tax">税込</span></td></tr>
+        <tr><td class="name">ニキビ・赤ら顔</td><td class="price"><span class="unit">1回</span><span class="y">&yen;18,800</span><span class="tax">税込</span></td></tr>
+        <tr><td class="name">美白トーニング</td><td class="price"><span class="unit">1回</span><span class="y">&yen;24,200</span><span class="tax">税込</span></td></tr>
+      </table>
+    </div>
+    <div class="cat" id="c3">
+      <div class="cat-head"><span class="no">03</span><h2>エイジング治療</h2><span class="en">Anti-aging</span></div>
+      <div class="cat-desc">シワ・ボリュームロスへの注入治療。「入れすぎない」自然な仕上がりを大切にしています。</div>
+      <a class="case-banner" href="/operated/">
+        <span class="thumb"><span>Before</span><span>After</span></span>
+        <span class="tx"><b>ヒアルロン酸・涙袋・唇の症例写真</b><span class="ss">ほうれい線・涙袋・唇など部位別のbefore/after（費用・リスクの記載あり）</span></span>
+        <span class="arrow">→</span>
+      </a>
+      <div class="grp sans">ボトックス注射</div>
+      <table>
+        <tr><td class="name"><a class="detail-name" href="detail_botox.html">ボトックス（額／眉間／目尻 など）</a><a class="det-btn" href="detail_botox.html">詳細を見る →</a><span class="sub">バニーライン・人中・口角・顎ほか</span></td><td class="price"><span class="y">&yen;19,800</span><span class="tax">税込</span></td></tr>
+        <tr><td class="name">エラ</td><td class="price"><span class="y">&yen;44,000</span><span class="tax">税込</span></td></tr>
+        <tr><td class="name">ボトックスリフト</td><td class="price"><span class="y">&yen;55,000</span><span class="tax">税込</span></td></tr>
+      </table>
+      <div class="grp sans">ヒアルロン酸注射</div>
+      <table>
+        <tr><td class="name"><a class="detail-name" href="detail_hyaluron.html">ヒアルロン酸</a><span class="popular sans">人気</span><a class="det-btn" href="detail_hyaluron.html">詳細を見る →</a><span class="sub">1ccあたり／TFT治療は最低3cc〜</span></td><td class="price"><span class="unit">1ccあたり</span><span class="y">&yen;88,000</span><span class="tax">税込</span></td></tr>
+        <tr><td class="name">ベビーコラーゲン注射<span class="sub">目元・小じわに</span></td><td class="price"><span class="y">&yen;77,000</span><span class="tax">税込</span></td></tr>
+      </table>
+    </div>
+    <div class="cat" id="c4">
+      <div class="cat-head"><span class="no">04</span><h2>リフトアップ・小顔</h2><span class="en">Lift up</span></div>
+      <div class="cat-desc">糸リフトと高周波（ボルニューマ）で、引き上げと引き締めの両面からフェイスラインへ。</div>
+      <a class="case-banner" href="/operated/">
+        <span class="thumb"><span>Before</span><span>After</span></span>
+        <span class="tx"><b>糸リフト・小顔の症例写真</b><span class="ss">フェイスラインの変化を実例でご紹介（費用・リスクの記載あり）</span></span>
+        <span class="arrow">→</span>
+      </a>
+      <div class="grp sans">ボルニューマ（高周波／RF）</div>
+      <table>
+        <tr><td class="name">200ショット</td><td class="price"><span class="y">&yen;110,000</span><span class="tax">税込</span></td></tr>
+        <tr><td class="name">400ショット</td><td class="price"><span class="y">&yen;165,000</span><span class="tax">税込</span></td></tr>
+      </table>
+      <div class="grp sans">糸リフト</div>
+      <table>
+        <tr><td class="name"><a class="detail-name" href="detail_thread.html">ショッピングリフト</a> 40本<a class="det-btn" href="detail_thread.html">詳細を見る →</a></td><td class="price"><span class="y">&yen;110,000</span><span class="tax">税込</span></td></tr>
+        <tr><td class="name">ライトリフト</td><td class="price"><span class="y">&yen;275,000</span><span class="tax">税込</span></td></tr>
+        <tr><td class="name">ベーシックリフト</td><td class="price"><span class="y">&yen;385,000</span><span class="tax">税込</span></td></tr>
+        <tr><td class="name">プレミアムリフト</td><td class="price"><span class="y">&yen;550,000</span><span class="tax">税込</span></td></tr>
+      </table>
+    </div>
+    <div class="cat" id="c5">
+      <div class="cat-head"><span class="no">05</span><h2>痩身</h2><span class="en">Body</span></div>
+      <table>
+        <tr><td class="name">脂肪溶解注射（顔）<span class="sub">1バイアル</span></td><td class="price"><span class="y">&yen;55,000</span><span class="tax">税込</span></td></tr>
+        <tr><td class="name">脂肪溶解注射（身体）<span class="sub">手の平サイズ／1バイアル</span></td><td class="price"><span class="y">&yen;22,000</span><span class="tax">税込</span></td></tr>
+      </table>
+    </div>
+    <div class="cat" id="c6">
+      <div class="cat-head"><span class="no">06</span><h2>育毛治療</h2><span class="en">Hair care</span></div>
+      <div class="cat-desc">女性の薄毛にも対応。注入と内服・外用を組み合わせて、髪のボリュームをサポートします。</div>
+      <div class="grp sans">育毛カクテル注射</div>
+      <table>
+        <tr><td class="name"><a class="detail-name" href="detail_hair.html">育毛カクテル注射</a><a class="det-btn" href="detail_hair.html">詳細を見る →</a></td><td class="price"><span class="y">&yen;132,000</span><span class="tax">税込</span></td></tr>
+        <tr><td class="name">育毛カクテル注射<span class="sub">5回コース</span></td><td class="price"><span class="y">&yen;528,000</span><span class="tax">税込</span></td></tr>
+      </table>
+      <div class="grp sans">内服・外用</div>
+      <table>
+        <tr><td class="name">ミノキシジル内服<span class="sub">30日分</span></td><td class="price"><span class="y">&yen;3,630</span><span class="tax">税込</span></td></tr>
+        <tr><td class="name">デュタステリド<span class="sub">30日分</span></td><td class="price"><span class="y">&yen;5,500</span><span class="tax">税込</span></td></tr>
+        <tr><td class="name">REGAINE 5%<span class="sub">女性用</span></td><td class="price"><span class="y">&yen;9,900</span><span class="tax">税込</span></td></tr>
+      </table>
+    </div>
+    <div class="cat" id="c7">
+      <div class="cat-head"><span class="no">07</span><h2>健康・美容内科</h2><span class="en">Inner care</span></div>
+      <div class="cat-desc">点滴・注射で、内側から美容と健康をサポート。エクソソームやビタミン点滴など。</div>
+      <div class="grp sans">再生医療・肌育</div>
+      <table>
+        <tr><td class="name"><a class="detail-name" href="detail_exosome.html">エクソソーム点滴</a><span class="popular sans">注目</span><a class="det-btn" href="detail_exosome.html">詳細を見る →</a><span class="sub">幹細胞培養上清液／1回</span></td><td class="price"><span class="y">&yen;105,600</span><span class="tax">税込</span></td></tr>
+        <tr><td class="name">エクソソーム点滴<span class="sub">6回コース</span></td><td class="price"><span class="y">&yen;443,520</span><span class="tax">税込</span></td></tr>
+      </table>
+      <div class="grp sans">美容点滴</div>
+      <table>
+        <tr><td class="name"><a class="detail-name" href="detail_drip.html">オリジナルDrip "SEEYA"</a><a class="det-btn" href="detail_drip.html">詳細を見る →</a><span class="sub">1回</span></td><td class="price"><span class="y">&yen;29,700</span><span class="tax">税込</span></td></tr>
+        <tr><td class="name">美肌・白玉点滴<span class="sub">1回</span></td><td class="price"><span class="y">&yen;19,800</span><span class="tax">税込</span></td></tr>
+        <tr><td class="name">高濃度ビタミンC 25g<span class="sub">1回</span></td><td class="price"><span class="y">&yen;18,700</span><span class="tax">税込</span></td></tr>
+        <tr><td class="name">NMN 150mg<span class="sub">1回</span></td><td class="price"><span class="y">&yen;18,700</span><span class="tax">税込</span></td></tr>
+      </table>
+      <div class="grp sans">検査</div>
+      <table>
+        <tr><td class="name">G6PD活性測定<span class="sub">採血／高濃度ビタミンC前に推奨</span></td><td class="price"><span class="y">&yen;11,000</span><span class="tax">税込</span></td></tr>
+      </table>
+    </div>
+    <div class="cta">
+      <div class="c">料金や施術で迷ったら、まずご相談を</div>
+      <div class="s sans">ご予算に合わせて、治療の優先順位を一緒に考えます。カウンセリングのみのご来院も歓迎です。</div>
+      <div class="btns">
+        <a class="web sans" href="#">Web予約はこちら</a>
+        <a class="tel sans" href="#">052-228-8951</a>
+      </div>
+    </div>
+    <div class="note sans">
+      ※表示価格はすべて税込です。施術の効果には個人差があります。詳細・適応は医師の診察のうえでご案内します。<br>
+      ※これは構成提案用のモックアップです。掲載の価格・施術は一部抜粋・仮置きを含むため、実際の料金表に差し替えてご利用ください。
+    </div>
+  </div>
+</body>
+</html>
